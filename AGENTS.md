@@ -210,6 +210,7 @@ specifics sharpen that rule:
 | `dev-loop` | Fast iteration with signal detection and time-bounded runs |
 | `quality-check` | Pre-commit gate: lint, build, test, privacy check |
 | `review` | Multi-specialist code review: security, performance, migration, API contract, maintainability, testing, red-team |
+| `receiving-code-review` | Respond to review feedback with technical rigor: verify-before-implementing, YAGNI-grep, technical pushback on wrong suggestions, no performative agreement |
 | `testing` | Test authoring: fast vs slow tiers, signal-based completion |
 | `debugging` | Document-driven, systematic debugging |
 | `adr-authoring` | Write and index Architecture Decision Records |

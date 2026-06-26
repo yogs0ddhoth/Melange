@@ -211,6 +211,7 @@ Commands available at any time, not phase-gated.
 | Command | Purpose |
 |---------|---------|
 | `/review` | Multi-specialist code review (security, performance, migrations, API contract, maintainability, testing, red-team) |
+| `/receiving-code-review` | Respond to review feedback with technical rigor — verify before implementing, push back on wrong suggestions, no performative agreement |
 | `/configure` | Modify Claude configuration (skills, hooks, commands, permissions) with UNIVERSAL/PROJECT guardrails |
 | `/context-save` | Save session state to `.claude/context/<branch>.md` for cross-session restore |
 | `/context-restore` | Restore session context for the current branch and cross-check with git |
