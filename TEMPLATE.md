@@ -13,7 +13,6 @@ AGENTS.md
 ETHOS.md
 TEMPLATE.md
 TEMPLATE_VERSION
-.gitignore
 .mcp.json
 .claude/agents/performance-profiler.md
 .claude/agents/planner.md
@@ -94,12 +93,18 @@ CLAUDE.md
 README.md
 CHANGELOG.md
 SETUP.md                          (deleted after init)
+.gitignore                        (project-extended — keep your project's patterns)
 .claude/memory/MEMORY.md
 .claude/settings.json
 docs/planning/PROJECT_ROADMAP.md
 docs/adr/
 docs/security/
 ```
+
+`.gitignore` is a **project file**, not universal: a project extends it with stack-specific
+patterns (build caches, virtualenvs, generated artifacts). Overwriting it with the framework's
+generic `.gitignore` would un-ignore those paths. `/upgrade` therefore reports it as
+manual-merge — fold any new framework ignore rules into your project's `.gitignore` by hand.
 
 ## Upgrading an initialized project
 
