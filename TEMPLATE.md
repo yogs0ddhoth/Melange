@@ -41,6 +41,7 @@ TEMPLATE_VERSION
 .claude/commands/ship.md
 .claude/commands/skill-eval.md
 .claude/commands/test.md
+.claude/commands/upgrade.md
 .claude/hooks/check-careful.sh
 .claude/hooks/inject_claude_md.sh
 .claude/hooks/post-stop-reminder.sh
@@ -79,6 +80,8 @@ TEMPLATE_VERSION
 .claude/skills/skill-eval/scripts/generate_review.py
 .claude/skills/skill-eval/scripts/viewer.html
 .claude/skills/testing/SKILL.md
+.claude/skills/upgrade/SKILL.md
+.claude/skills/upgrade/scripts/upgrade_sync.py
 ```
 
 ## Project files

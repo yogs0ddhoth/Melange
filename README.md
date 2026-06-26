@@ -232,6 +232,11 @@ tagged releases in the Melange repository. Universal files (listed in
 directly. Project files (`CLAUDE.md`, `README.md`, `.claude/memory/MEMORY.md`, etc.)
 diverged at `/init` time and require manual merge.
 
+**Automated path (recommended):** if you have Claude Code, run `/upgrade` from the project.
+It reads `TEMPLATE.md`, syncs every universal file up to framework-current, and reports the
+project files that need a manual merge — it never overwrites project-specific content and
+never pushes. The manual steps below remain the fallback when the command is unavailable.
+
 **1. Find your current version**
 
 ```bash
