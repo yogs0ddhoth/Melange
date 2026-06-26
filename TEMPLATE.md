@@ -18,6 +18,7 @@ TEMPLATE_VERSION
 .claude/agents/performance-profiler.md
 .claude/agents/planner.md
 .claude/agents/researcher.md
+.claude/agents/skill-grader.md
 .claude/agents/validator.md
 .claude/commands/adr.md
 .claude/commands/benchmark.md
@@ -32,11 +33,13 @@ TEMPLATE_VERSION
 .claude/commands/init.md
 .claude/commands/plan.md
 .claude/commands/quality.md
+.claude/commands/receiving-code-review.md
 .claude/commands/research.md
 .claude/commands/retro.md
 .claude/commands/review.md
 .claude/commands/security.md
 .claude/commands/ship.md
+.claude/commands/skill-eval.md
 .claude/commands/test.md
 .claude/hooks/check-careful.sh
 .claude/hooks/inject_claude_md.sh
@@ -56,6 +59,7 @@ TEMPLATE_VERSION
 .claude/skills/init/SKILL.md
 .claude/skills/planning/SKILL.md
 .claude/skills/quality-check/SKILL.md
+.claude/skills/receiving-code-review/SKILL.md
 .claude/skills/research/SKILL.md
 .claude/skills/retro/SKILL.md
 .claude/skills/review/SKILL.md
@@ -65,8 +69,15 @@ TEMPLATE_VERSION
 .claude/skills/review/specialists/performance.md
 .claude/skills/review/specialists/red-team.md
 .claude/skills/review/specialists/security.md
+.claude/skills/review/specialists/simplification.md
 .claude/skills/review/specialists/testing.md
 .claude/skills/security/SKILL.md
+.claude/skills/skill-eval/SKILL.md
+.claude/skills/skill-eval/references/ATTRIBUTION.md
+.claude/skills/skill-eval/references/schemas.md
+.claude/skills/skill-eval/scripts/aggregate_benchmark.py
+.claude/skills/skill-eval/scripts/generate_review.py
+.claude/skills/skill-eval/scripts/viewer.html
 .claude/skills/testing/SKILL.md
 ```
 
