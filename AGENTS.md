@@ -46,6 +46,19 @@ When working on Melange itself, use the `melange/` prefix for all branches:
 `melange/feature-name`. This distinguishes framework-layer development from
 initialized-project work, which uses standard prefixes (`feat/`, `fix/`, etc.).
 
+## Isolated Workspaces
+
+When work needs isolation from your current checkout — parallel agents that mutate files,
+or a risky change you want quarantined — prefer your platform's **native worktree tooling**
+(the `EnterWorktree` tool, or the dispatch `isolation: "worktree"` option) over a manual
+`git worktree add`. Native tooling places, tracks, and cleans up the worktree, so it never
+leaves phantom state the harness cannot see.
+
+If no native tool is available and you create a project-local worktree by hand, verify the
+directory is git-ignored (`git check-ignore`) before creating it, and confirm a clean test
+baseline in the new workspace before starting. Never nest a worktree inside an existing
+isolated workspace — detect that you are already isolated first.
+
 ## Before Starting Any Task
 
 1. Read `.claude/memory/MEMORY.md` for current project state and confirmed standards

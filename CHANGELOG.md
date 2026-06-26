@@ -43,6 +43,15 @@ Every new or changed skill was eval-gated before shipping.
   resumed session never re-dispatches completed tasks. Absorbed from the superpowers
   subagent-driven-development workflow — the workflow itself was already mandated, so only
   these three additive rules were folded in rather than shipping a duplicate skill (ADR 0011).
+- **Isolated-workspace guidance.** `AGENTS.md` now covers git worktrees: for parallel or
+  risky file-mutating work, prefer the native worktree tooling over a manual `git worktree
+  add`, and (if creating one by hand) verify the directory is ignored and check a clean
+  baseline. The one genuine gap surfaced by the plugin-absorption review (ADR 0012).
+- **Plugin-absorption epic concluded.** Across the epic, six external-plugin skill candidates
+  were eval-gated: one shipped (`receiving-code-review`), two folded into governance rules
+  (`subagent-driven-development`, `using-git-worktrees`), and three were shown redundant and
+  dropped (`simplify`, `run`, `finishing-a-development-branch`). The superpowers, code-review,
+  and skill-creator plugins are now superseded; context7 is retained as the one external MCP.
 - **Hardened `/plan`.** Plans now use bite-sized (2–5 min) test→commit steps, per-task
   Interfaces (Consumes/Produces) blocks, and a no-placeholders rule.
 - **`/configure` skill-authoring quality guidance** (structure/registration checks adapted to
