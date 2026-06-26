@@ -49,6 +49,29 @@ For each phase, list:
 - Any protected files (with tier)
 - The test or signal that confirms this phase is complete
 
+**Bite-sized steps within a phase.** Break each phase into steps small enough to complete
+in roughly 2–5 minutes each. Every step follows the same loop: write a failing test → run
+it and confirm it fails → write the minimal implementation → run it and confirm it passes →
+commit. Small steps keep every intermediate state green and reviewable, so a problem
+surfaces at the step that caused it rather than buried in a large diff.
+
+**No placeholders.** Every step states concrete actions. Forbid "TBD", "add error
+handling", "similar to step N", and "etc." — these push the real decision into
+implementation, where it gets made hastily or inconsistently. A plan a fresh implementer
+cannot execute verbatim, without inventing the missing parts, is not finished.
+
+**Interfaces block (per task).** For any task that produces or consumes a shared type or
+function, state the contract explicitly:
+
+```
+Consumes: [exact signature(s) this task depends on, or "none"]
+Produces: [exact signature(s) this task creates for others to use]
+```
+
+Exact signatures let a fresh implementer learn the neighboring contract without reading
+every other task, and they make mismatches visible at planning time instead of at wiring
+time.
+
 ### Step 4 — Identify ADR Candidates
 
 Flag any decision in the plan that warrants an Architecture Decision Record:
@@ -60,7 +83,17 @@ Flag any decision in the plan that warrants an Architecture Decision Record:
 For each ADR candidate: state the decision topic and why it warrants an ADR. The ADR
 should be written before coding the affected phase begins.
 
-### Step 5 — Simplicity Challenge
+### Step 5 — Consistency Self-Review
+
+Before the simplicity challenge, read the whole plan once for cross-task consistency. The
+Interfaces blocks make this checkable: a name or type used in one task must be the same in
+every other task that references it. Catch drift like calling it `clearLayers()` in one
+task and `clearFullLayers()` in another, or a type declared with one shape in its
+Produces and consumed with a different shape elsewhere. Reconcile every mismatch in the
+plan now — resolving it on paper costs a word; resolving it mid-implementation costs a
+rewrite across tasks.
+
+### Step 6 — Simplicity Challenge
 
 Before finalizing the plan, ask: is there a simpler approach?
 
@@ -70,7 +103,7 @@ current requirements, the two-phase plan is correct.
 
 State what was considered and rejected, and why.
 
-### Step 6 — Save plan artifact
+### Step 7 — Save plan artifact
 
 Determine the current branch slug:
 ```bash
