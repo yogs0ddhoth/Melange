@@ -2,7 +2,8 @@
   "enabledMcpjsonServers": [
     "context-creator",
     "github",
-    "git"
+    "git",
+    "context7"
   ],
   "hooks": {
     "PreToolUse": [

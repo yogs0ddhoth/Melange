@@ -65,6 +65,30 @@ Correct pattern:
 Agent(prompt="Run the test suite, report failures and their root cause")
 ```
 
+**Parallel dispatch:** when 2+ problems are genuinely independent (no shared state, no
+sequential dependency), dispatch one agent per problem in a single message so they run
+concurrently. Give each a focused, self-contained prompt with a specific required output.
+Do NOT parallel-dispatch related failures, work that shares state, or open-ended
+exploration where one finding should steer the next — those are sequential.
+
+### Skill Invocation Discipline [UNIVERSAL]
+
+A skill that fits the task is not optional. Check for a relevant skill before acting —
+including before asking a clarifying question, since a skill may tell you how to gather the
+missing information. These thoughts are rationalizations to override, not reasons to skip:
+
+| Thought | Reality |
+|---------|---------|
+| "This is just a simple question." | Questions are tasks. Check for a skill first. |
+| "I need more context before invoking anything." | The skill often tells you how to get that context. |
+| "Let me explore the codebase first." | Skills tell you *how* to explore. Check first. |
+| "This is too small to need a skill." | Small things become large. Use it. |
+| "I already know how this skill works." | Skills evolve; the current version governs. Invoke it. |
+
+**Instruction priority when guidance conflicts:** the user's explicit instructions
+(this file, a direct request) win over a skill; a skill wins over default behavior. If
+CLAUDE.md and a skill disagree, CLAUDE.md governs.
+
 ### Feature Branches (REQUIRED)
 
 Never push directly to main. Always:
@@ -198,18 +222,27 @@ Commands available at any time, not phase-gated.
 | `/debug` | Systematic document-driven debugging |
 | `/test` | Write or audit tests for a component |
 | `/careful` | Explain the always-on destructive command interception hook |
+| `/skill-eval` | A/B eval-gate a Melange skill (with-skill vs. baseline) before it ships — the gate that keeps non-discriminating skills out of the framework |
 
 ## MCP Servers [UNIVERSAL]
 
-Three MCP servers are configured in `.mcp.json` and available in every Claude Code session:
+Four MCP servers are configured in `.mcp.json` and available in every Claude Code session:
 
 | Server | Purpose |
 |--------|---------|
 | `context-creator` | Codebase analysis — `analyze_local`, `analyze_remote`, `semantic_search`, `diff`, `search` |
 | `github` | GitHub API — PRs, issues, reviews, checks (requires `GITHUB_PERSONAL_ACCESS_TOKEN` env var) |
 | `git` | Local git operations — log, blame, diff, status with structured output |
+| `context7` | Up-to-date library/framework docs — `resolve-library-id`, `query-docs` (Upstash Context7; no authentication) |
 
 Use `context-creator` when researching unfamiliar codebases, analyzing remote repositories for patterns, or performing semantic search across large source trees. Requires no authentication.
+
+**`context-creator` vs `context7` — division of labor:** use `context-creator` to analyze
+*existing or local* code (this repo, a remote repo, your own source tree). Use `context7` to
+pull *upstream* documentation and version-specific API examples for a third-party library,
+framework, SDK, or CLI tool — even well-known ones — rather than relying on training-cutoff
+knowledge. Both also run via `npx`; the Windows `npx` setup note for `context-creator` applies
+equally to `context7`.
 
 ### Setting up the `github` MCP token
 
