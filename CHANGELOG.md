@@ -10,7 +10,33 @@ the `/changelog` command to generate entries from commits.
 
 ## [Unreleased]
 
-_No changes yet._
+Absorbed the most useful capabilities of the superpowers, code-review, and skill-creator
+plugins into the framework so they are no longer needed (context7 is kept as an MCP server).
+Every new or changed skill was eval-gated before shipping.
+
+- **New `context7` MCP server.** You can now pull up-to-date, version-specific docs for any
+  third-party library, framework, SDK, or CLI directly into context. Use `context-creator`
+  for your own/existing code and `context7` for upstream docs. The `researcher` agent now
+  consults it before relying on training-cutoff knowledge.
+- **New `/skill-eval` command + `skill-grader` agent.** A/B eval-gate a skill (with-skill vs.
+  baseline) before it ships, with a Windows-clean benchmark + HTML review viewer. Typed gates
+  distinguish bug-catching, workflow, and hardening-edit skills so non-discriminating skills
+  get demoted to rules instead of bloating every session.
+- **Stronger `/review`.** Effort levels (`low|medium|high|max`), a confidence-scoring verify
+  pass that drops low-confidence/false-positive findings, a new reuse/altitude `simplification`
+  specialist, fresh-context reviewer dispatch, per-task review cadence, and optional `--comment`
+  inline PR posting via the GitHub MCP (never `gh`).
+- **Sharper completion discipline.** The Completion Status Protocol now names runtime
+  observation as an evidence class additive to tests, and tells the orchestrator to inspect the
+  diff itself rather than trust an agent's success report. A Skill-Invocation Discipline and a
+  parallel-dispatch note were added to `CLAUDE.md`.
+- **Hardened `/plan`.** Plans now use bite-sized (2–5 min) test→commit steps, per-task
+  Interfaces (Consumes/Produces) blocks, and a no-placeholders rule.
+- **`/configure` skill-authoring quality guidance** (structure/registration checks adapted to
+  Melange's command-invoked skills, progressive disclosure, triggering-description rule).
+- Four framework ADRs (0007–0010) record the verification-evidence-class decision, the
+  plugin-absorption + eval-gate policy, the vendored `skill-eval` harness, and retaining
+  context7 as the one external dependency.
 
 ## [0.1.0] — 2026-04-30
 
