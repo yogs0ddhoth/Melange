@@ -10,6 +10,8 @@ the `/changelog` command to generate entries from commits.
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-06-26
+
 Absorbed the most useful capabilities of the superpowers, code-review, and skill-creator
 plugins into the framework so they are no longer needed (context7 is kept as an MCP server).
 Every new or changed skill was eval-gated before shipping.
