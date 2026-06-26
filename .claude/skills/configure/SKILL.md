@@ -62,6 +62,59 @@ When updating permissions:
 3. Use exact command strings — no wildcards
 4. Preserve the existing `hooks` block entirely
 
+## Skill Authoring Quality
+
+When adding or modifying a skill, enforce these quality rules. They absorb skill-creator's
+authoring guidance, adapted to Melange's no-frontmatter, command-invoked convention.
+
+### Structure validation (Melange convention)
+
+Melange SKILL.md files have **no YAML frontmatter**. Instead of validating frontmatter,
+verify a new skill has:
+
+1. A `# <Name> Skill` H1 heading as the first line (not `---`).
+2. A paired command file `.claude/commands/<name>.md` that takes `$ARGUMENTS` and points
+   to the skill ("Read `.claude/skills/<name>/SKILL.md` and follow its process").
+3. Registration in all three tables before the skill is referenced anywhere:
+   - README.md **Key files** table,
+   - the appropriate `CLAUDE.md` table (Lifecycle or Utility Commands),
+   - the `AGENTS.md` Available Skills table.
+   A skill that exists but is unregistered is a documentation gap — fix it before finishing.
+
+Subagents are the exception: agent files under `.claude/agents/` **do** require YAML
+frontmatter with `name:` and `description:`, or `Agent(subagent_type=...)` dispatch fails
+silently. Validate that any new agent file has it.
+
+The skill-creator `quick_validate.py` checks (kebab-case name, description present, length
+limits, no angle brackets in the description) apply to **the command file's invocation
+name** and to any future description-triggered/auto-loaded skill — Melange's
+command-invoked skills do not carry a triggering description, so frame those checks there.
+
+### Progressive disclosure
+
+- Keep `SKILL.md` under ~500 lines. If it grows past that, push detail into a
+  `references/` file and leave a one-line pointer to it in the skill body.
+- Bundle repeated or mechanical logic as a script under the skill dir
+  (`.claude/skills/<name>/scripts/`) rather than inlining long procedures in prose.
+- The body should be the workflow; reference files hold schemas, long examples, and
+  rarely-needed detail.
+
+### Triggering descriptions (future description-triggered skills)
+
+If a skill is ever made description-triggered (auto-loaded by a `description:` rather than
+an explicit command), its description must state **"Use when …" conditions** — when to
+reach for the skill — NOT a summary of the workflow. A workflow summary in the description
+causes agents to believe they already know the procedure and skip reading the body. State
+the trigger conditions; let the body carry the process.
+
+### Eval-gate before shipping
+
+Before shipping a new skill or a hardening edit to one, eval-gate it with the `skill-eval`
+skill (`.claude/skills/skill-eval/SKILL.md`, `/skill-eval`). It proves the skill
+measurably improves agent output (positive A/B delta against the correct control) rather
+than just adding context cost. A skill with a `~+0.00` delta should be demoted to a
+CLAUDE.md rule or dropped; a zero-delta hardening edit should be reverted.
+
 ## Process
 
 1. Read the current state of all affected files before making any change
