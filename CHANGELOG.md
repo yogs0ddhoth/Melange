@@ -26,6 +26,13 @@ Every new or changed skill was eval-gated before shipping.
   pass that drops low-confidence/false-positive findings, a new reuse/altitude `simplification`
   specialist, fresh-context reviewer dispatch, per-task review cadence, and optional `--comment`
   inline PR posting via the GitHub MCP (never `gh`).
+- **New `/receiving-code-review` skill.** Respond to review feedback with technical rigor
+  instead of performative agreement — verify each suggestion against the codebase before
+  implementing, push back on wrong suggestions, YAGNI-grep unused features, and clarify all
+  items before implementing any. Eval-gated (type-(a), measured **+0.50** pass-rate delta vs.
+  no-skill on a weak model under pressure framing — baseline agents blindly removed a
+  load-bearing guard a senior reviewer wrongly flagged; with-skill agents verified and pushed
+  back).
 - **Sharper completion discipline.** The Completion Status Protocol now names runtime
   observation as an evidence class additive to tests, and tells the orchestrator to inspect the
   diff itself rather than trust an agent's success report. A Skill-Invocation Discipline and a
