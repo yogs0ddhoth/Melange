@@ -10,6 +10,15 @@ the `/changelog` command to generate entries from commits.
 
 ## [Unreleased]
 
+## [0.5.1] — 2026-06-26
+
+- **Fix: `.gitignore` is now a project file, not universal.** `/upgrade` previously overwrote a
+  project's `.gitignore` with the framework's generic one, un-ignoring stack-specific paths
+  (build caches, virtualenvs, generated artifacts) — which could then be swept into a commit.
+  `.gitignore` is now classified as a project file in `TEMPLATE.md`, so `/upgrade` reports it as
+  manual-merge and never overwrites it. If you ran `/upgrade` before this fix, confirm your
+  project's `.gitignore` still has its own patterns.
+
 ## [0.5.0] — 2026-06-26
 
 - **New `/upgrade` command + skill.** Pull framework universal-layer changes into an
