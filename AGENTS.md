@@ -112,6 +112,30 @@ When dispatching:
 
 Never run long-running commands directly in the main session.
 
+### Dispatch discipline for multi-task runs
+
+When you execute a multi-task plan by dispatching subagents, three disciplines keep the run
+cheap and recoverable:
+
+- **Specify the model per role.** Always name the subagent's model explicitly — an omitted
+  model inherits the session's, which is often the most capable and most expensive. Use the
+  cheapest model that fits the role: a cheap model for mechanical single-file edits with a
+  complete spec, a standard model for multi-file integration, the most capable model for
+  design judgment and the final whole-branch review.
+- **Hand off by file path, not pasted text.** Anything pasted into a dispatch prompt — and
+  anything a subagent prints back — stays resident in your context and is re-read on every
+  later turn. Move bulk artifacts (task brief, diff, report) as files: write the artifact,
+  pass its path, and have the subagent write its report to a named path and return only a
+  short status. This refines the crafted-context-package guidance in the `review` skill —
+  craft the context, but pass the bulk of it by reference.
+- **Track progress in a ledger, not just todos.** Conversation memory does not survive
+  compaction, and a controller that loses its place re-dispatches completed tasks — the most
+  expensive orchestration failure. For any multi-task run, keep a progress ledger file
+  (`task N: complete, commits <base>..<head>`) outside the conversation. After a compaction
+  or resume, trust the ledger and `git log` over recollection; never re-dispatch a task the
+  ledger marks complete. (The reviewer-prompt discipline for these runs — never pre-judge a
+  finding's severity in the dispatch — already lives in the `review` skill.)
+
 ## Code Quality — Zero Tolerance
 
 Every build must be clean. Zero warnings, zero errors. Fix before proceeding.
