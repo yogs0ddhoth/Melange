@@ -179,7 +179,24 @@ ATTEMPTED: [what was tried, in order]
 RECOMMENDATION: [what the operator should do next]
 ```
 
-Never claim DONE without reading actual output. "Should work" is not a signal.
+### Verification Gate
+
+Never claim DONE without reading actual output. "Should work" is not a signal. Two
+specifics sharpen that rule:
+
+- **Runtime observation is an evidence class additive to tests.** A green test suite proves
+  known regressions are caught; it does not prove *this* change works at the surface a user
+  or calling system actually touches. When a change is user-visible, drive its real
+  entrypoint — the CLI command, HTTP request, rendered view, public export, or agent turn —
+  and capture what you observe. Tests and runtime observation are complementary; want both,
+  and never offer one as a substitute for the other. (This is a rule, not a skill: a POC
+  showed a strong model already verifies reflexively, so the discipline lives here rather
+  than as a standalone skill.)
+- **Distrust an agent's success report; inspect the diff yourself.** When a dispatched agent
+  reports DONE, the orchestrator independently checks the VCS diff (and, where cheap, the
+  runtime surface) before propagating that success. An agent's summary is a claim about the
+  diff, not the diff. Expressing satisfaction ("Great!", "Done!", "Perfect!") before the
+  evidence exists in the conversation is the failure this gate prevents.
 
 ## Available Skills
 
@@ -205,6 +222,7 @@ Never claim DONE without reading actual output. "Should work" is not a signal.
 | `context-save` | Save session state (goal, progress, decisions, remaining work) for cross-session restore |
 | `context-restore` | Restore session context from a saved file; cross-check with git reality |
 | `careful` | Documents and explains the PreToolUse destructive-command interception hook |
+| `skill-eval` | A/B eval-gate a skill (with-skill vs. baseline) before shipping; typed gates for bug-catching vs. workflow vs. hardening-edit skills |
 
 ## Available Agents
 
@@ -214,6 +232,7 @@ Never claim DONE without reading actual output. "Should work" is not a signal.
 | `researcher` | Finds authoritative answers with real tradeoffs from production systems |
 | `validator` | Quality gatekeeper with absolute veto — evidence-based ACCEPT / REJECT |
 | `performance-profiler` | Latency bottleneck identification and regression analysis |
+| `skill-grader` | Grades a skill-eval run's outputs against assertions; emits grading.json (evidence-backed pass/fail) |
 
 ## Available MCP Servers
 
@@ -224,8 +243,13 @@ Configured in `.mcp.json` and available to all agents:
 | `context-creator` | Analyzing unfamiliar code, exploring remote repositories, semantic search |
 | `github` | PR review, issue lookup, CI status (needs `GITHUB_PERSONAL_ACCESS_TOKEN` env var) |
 | `git` | Structured log/blame/diff output when Bash git results are too noisy |
+| `context7` | Up-to-date upstream docs for a third-party library/framework/SDK/CLI (`resolve-library-id`, `query-docs`) |
 
 Prefer `context-creator` over spawning an Explore subagent when the question is narrow and answerable in one call. Use `analyze_remote` to study reference implementations without cloning.
+
+`context-creator` answers questions about *existing/local* code; `context7` fetches *upstream*
+library documentation. Reach for `context7` whenever a decision depends on a third-party API's
+current behavior rather than your training-cutoff memory.
 
 **GitHub operations use the MCP server exclusively.** Never use `gh` CLI as a fallback. If a `mcp__github__*` call fails, surface the error and stop — do not retry with `gh`. The `gh` binary is not a project dependency and may not be on the PATH.
 

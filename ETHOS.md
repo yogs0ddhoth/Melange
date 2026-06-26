@@ -13,6 +13,10 @@ If a build emits a warning, it is broken. Fix it before continuing.
 Evidence over assertion. "It should work" is not a result. "Tests passed — here is the
 output" is a result. If you cannot show the signal, you do not know the outcome.
 
+Tests are one evidence class; runtime observation is another. A passing test proves a
+regression is caught; running the change at its real surface proves the feature actually
+works. Neither substitutes for the other — when a change is user-visible, show both.
+
 Never weaken a test to make it pass. A test that catches a regression is doing its job.
 A test modified to stop catching a regression is not a test — it is noise with extra steps.
 

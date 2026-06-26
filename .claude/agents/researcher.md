@@ -19,6 +19,13 @@ output — the recommendation must be tailored to the constraints defined in CLA
 
 For every question:
 
+0. Before relying on training-cutoff knowledge of any third-party library, framework, SDK, or
+   CLI named in the question, pull its current documentation with the `context7` MCP
+   (`resolve-library-id` then `query-docs`). Library APIs, defaults, and recommended patterns
+   drift between versions — a recommendation built on stale memory is a primary source of
+   architectural debt. Use `context-creator` for *existing/local* code; use `context7` for
+   *upstream* docs. Cite the context7-sourced facts in the report.
+
 1. How do mature production systems solve this? Name specific systems (not categories).
    Describe what they actually do, not what the documentation claims they do.
 
