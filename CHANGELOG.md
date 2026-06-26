@@ -10,6 +10,17 @@ the `/changelog` command to generate entries from commits.
 
 ## [Unreleased]
 
+## [0.5.0] — 2026-06-26
+
+- **New `/upgrade` command + skill.** Pull framework universal-layer changes into an
+  initialized project automatically: it reads the `TEMPLATE.md` manifest, syncs every
+  universal file up to framework-current by content comparison, and reports the project
+  files (`CLAUDE.md`/`README`/`settings`/`MEMORY`/`docs`) that need a manual merge — it
+  never overwrites project-specific content, and never runs git or pushes. This is the
+  automated path for the README "Upgrading the framework" procedure; the manual `git diff`
+  steps remain the fallback. Version-agnostic (converges to framework-current rather than
+  diffing version tags); design recorded in ADR 0013.
+
 ## [0.4.0] — 2026-06-26
 
 Absorbed the most useful capabilities of the superpowers, code-review, and skill-creator

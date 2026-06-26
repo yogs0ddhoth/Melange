@@ -241,6 +241,7 @@ specifics sharpen that rule:
 |-------|---------|
 | `init` | One-time framework initialization: ideation → interview → fill placeholders → verify |
 | `configure` | Modify framework configuration (skills, commands, hooks, permissions, CLAUDE.md) with UNIVERSAL/PROJECT guardrails |
+| `upgrade` | Pull framework universal-layer changes into an initialized project — syncs universal files to framework-current, reports manual-merge project files; never auto-writes project content, never pushes |
 | `ideation` | Scope a feature, define success criteria, estimate complexity |
 | `research` | Authoritative technical answers before committing to an approach |
 | `planning` | Phase-by-phase plan with human approval checkpoint before coding |
