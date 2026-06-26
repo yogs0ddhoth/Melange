@@ -37,6 +37,12 @@ Every new or changed skill was eval-gated before shipping.
   observation as an evidence class additive to tests, and tells the orchestrator to inspect the
   diff itself rather than trust an agent's success report. A Skill-Invocation Discipline and a
   parallel-dispatch note were added to `CLAUDE.md`.
+- **Dispatch discipline for multi-task runs.** `AGENTS.md` now tells the orchestrator to name
+  the subagent model per role (cheapest that fits), hand bulk artifacts off by file path
+  instead of pasting them into prompts, and keep a compaction-surviving progress ledger so a
+  resumed session never re-dispatches completed tasks. Absorbed from the superpowers
+  subagent-driven-development workflow — the workflow itself was already mandated, so only
+  these three additive rules were folded in rather than shipping a duplicate skill (ADR 0011).
 - **Hardened `/plan`.** Plans now use bite-sized (2–5 min) test→commit steps, per-task
   Interfaces (Consumes/Produces) blocks, and a no-placeholders rule.
 - **`/configure` skill-authoring quality guidance** (structure/registration checks adapted to
